@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>皇家撲克牌比大小 | Royal Poker Showdown</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 頂部標題區 -->
+        <header class="game-header">
+            <h1 class="logo-text">ROYAL POKER</h1>
+            <p class="subtitle">極致皇家對決 &middot; 搶五先勝</p>
+        </header>
+
+        <!-- 計分板與資訊區 -->
+        <section class="info-section">
+            <div class="round-counter">
+                <span class="round-label">ROUND</span>
+                <span id="round-num" class="round-val">0</span>
+            </div>
+            
+            <div class="scoreboard">
+                <!-- 玩家得分板 -->
+                <div class="score-card player-card">
+                    <div class="player-info">
+                        <span class="avatar">👤</span>
+                        <span class="name">玩家 Player</span>
+                    </div>
+                    <div class="score-display">
+                        <span id="player-score" class="score-number">0</span>
+                    </div>
+                    <!-- 搶 5 分進度指示燈 -->
+                    <div class="score-dots" id="player-dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+
+                <div class="vs-divider">VS</div>
+
+                <!-- 電腦得分板 -->
+                <div class="score-card computer-card">
+                    <div class="player-info">
+                        <span class="avatar">🤖</span>
+                        <span class="name">電腦 Computer</span>
+                    </div>
+                    <div class="score-display">
+                        <span id="computer-score" class="score-number">0</span>
+                    </div>
+                    <!-- 搶 5 分進度指示燈 -->
+                    <div class="score-dots" id="computer-dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主對戰舞台 -->
+        <main class="arena-section">
+            <!-- 玩家卡牌 -->
+            <div class="card-area">
+                <h3 class="side-title">玩家的牌</h3>
+                <div class="card-wrapper">
+                    <div class="poker-card" id="player-poker-card">
+                        <!-- 牌背 -->
+                        <div class="card-face card-back">
+                            <div class="pattern-border">
+                                <div class="pattern-center">♦</div>
+                            </div>
+                        </div>
+                        <!-- 牌面 -->
+                        <div class="card-face card-front" id="player-card-front">
+                            <div class="card-top-left">
+                                <span class="rank">A</span>
+                                <span class="suit">♠</span>
+                            </div>
+                            <div class="card-center">♠</div>
+                            <div class="card-bottom-right">
+                                <span class="rank">A</span>
+                                <span class="suit">♠</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 回合勝負顯示區 -->
+            <div class="result-area">
+                <div id="round-result-badge" class="result-badge hide">
+                    <span id="round-result-text">開始遊戲</span>
+                </div>
+                <div id="deck-info" class="deck-info">
+                    剩餘卡牌: <span id="cards-left">52</span>/52
+                </div>
+            </div>
+
+            <!-- 電腦卡牌 -->
+            <div class="card-area">
+                <h3 class="side-title">電腦的牌</h3>
+                <div class="card-wrapper">
+                    <div class="poker-card" id="computer-poker-card">
+                        <!-- 牌背 -->
+                        <div class="card-face card-back">
+                            <div class="pattern-border">
+                                <div class="pattern-center">♦</div>
+                            </div>
+                        </div>
+                        <!-- 牌面 -->
+                        <div class="card-face card-front" id="computer-card-front">
+                            <div class="card-top-left">
+                                <span class="rank">A</span>
+                                <span class="suit">♥</span>
+                            </div>
+                            <div class="card-center">♥</div>
+                            <div class="card-bottom-right">
+                                <span class="rank">A</span>
+                                <span class="suit">♥</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 控制按鈕區 -->
+        <section class="control-section">
+            <button id="draw-btn" class="btn btn-primary" onclick="drawRound()">
+                <span class="btn-icon">🃏</span> 抽牌對決
+            </button>
+            <button id="reset-btn" class="btn btn-secondary" onclick="resetGame()">
+                重新開始
+            </button>
+        </section>
+
+        <!-- 遊戲玩法說明 -->
+        <footer class="game-rules">
+            <h3>📜 遊戲規則與玩法</h3>
+            <ul>
+                <li>點擊<strong>「抽牌對決」</strong>按鈕，雙方將從 52 張撲克牌中各抽出一張。</li>
+                <li>牌面強度比較：<strong>A 最大</strong>，其次為 K > Q > J > 10 > ... > 2。</li>
+                <li>若雙方點數相同則判定為<strong>平手</strong>，不比較花色。</li>
+                <li>每贏得一回合得 1 分，<strong>最先獲得 5 分</strong>的一方勝出！</li>
+            </ul>
+        </footer>
+    </div>
+
+    <!-- 最終勝負彈窗 Modal -->
+    <div id="game-over-modal" class="modal-overlay hide">
+        <div class="modal-content">
+            <div id="modal-confetti" class="confetti-container"></div>
+            <div class="modal-header-icon" id="modal-icon">🏆</div>
+            <h2 id="modal-title">恭喜，你贏了！</h2>
+            <p id="modal-desc">你在這場皇家對決中擊敗了電腦！</p>
+            <div class="modal-stats">
+                <div class="stat-box">
+                    <span class="stat-lbl">最終比分</span>
+                    <span class="stat-val" id="modal-final-score">5 : 3</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-lbl">總回合數</span>
+                    <span class="stat-val" id="modal-total-rounds">12</span>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-modal" onclick="closeModalAndRestart()">
+                再玩一局
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
